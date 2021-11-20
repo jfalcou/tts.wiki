@@ -6,3 +6,4 @@
 **Extensions**
 ***
 **About**
+  * [**Licence**](https://github.com/jfalcou/kumi/tts/Licence)
