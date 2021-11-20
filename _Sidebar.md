@@ -6,4 +6,5 @@
 **Extensions**
 ***
 **About**
+  * [**Rationale**](https://github.com/jfalcou/tts/wiki/Rationale)
   * [**Licence**](https://github.com/jfalcou/tts/wiki/Licence)
