@@ -5,6 +5,71 @@ comparison, see the [custom comparisons](extensions.htm#customizationpoints) sec
 
 To use those macros, include the `tts/tts.hpp` file.
 
+
+# TTS_CONSTEXPR_EXPECT
+
+## Synopsis:
+**Required header:** `#include <tts/tts.hpp>`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_CONSTEXPR_EXPECT(Expression)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+## Definition
+Checks at compile-time if a given constexpr expression evaluates to `true`.
+
+**Parameters:**
+  + `Expression`:  Expression to validate.
+
+**Example:**
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_MAIN
+#include <tts/tts.hpp>
+
+TTS_CASE( "Check that expectation can be met" )
+{
+  constexpr int a = 42, b = 69;
+
+  TTS_CONSTEXPR_EXPECT(a != b);
+  TTS_CONSTEXPR_EXPECT(a <  b);
+  TTS_CONSTEXPR_EXPECT(a <= b);
+  TTS_CONSTEXPR_EXPECT(b >  a);
+  TTS_CONSTEXPR_EXPECT(b >= a);
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# TTS_CONSTEXPR_EXPECT_NOT
+
+## Synopsis:
+**Required header:** `#include <tts/tts.hpp>`
+TTS_CONSTEXPR_EXPECT_NOT c++
+#define TTS_CONSTEXPR_EXPECT(Expression)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+## Definition
+Checks at compile-time if a given constexpr expression evaluates to `false`.
+
+**Parameters:**
+  + `Expression`:  Expression to validate.
+
+**Example:**
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_MAIN
+#include <tts/tts.hpp>
+
+TTS_CASE( "Check that counter-expectation can be met" )
+{
+  constexpr int a = 42, b = 69;
+
+  TTS_CONSTEXPR_EXPECT_NOT(a == b);
+  TTS_CONSTEXPR_EXPECT_NOT(a >  b);
+  TTS_CONSTEXPR_EXPECT_NOT(a >= b);
+  TTS_CONSTEXPR_EXPECT_NOT(b <  a);
+  TTS_CONSTEXPR_EXPECT_NOT(b <= a);
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
 # TTS_CONSTEXPR_EQUAL
 
 ## Synopsis:
