@@ -1,7 +1,7 @@
-The following component provides macros to perform basic and relational tests in a `constexpr` context. 
-All those macros generate tests that fails **at  compile-time**. Ordering and equality comparisons are, 
-by default, handled by the `operator==` or `operator<` overloads. If one needs to perform a custom 
-comparison, see the [custom comparisons](extensions.htm#customizationpoints) section.
+The following component provides macros to perform basic and relational tests in a `constexpr` context.
+All those macros generate tests that fails **at  compile-time**. Ordering and equality comparisons are,
+by default, handled by the `operator==` or `operator<` overloads. If one needs to perform a custom
+comparison, see the [custom comparisons](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-equality-comparison) section.
 
 To use those macros, include the `tts/tts.hpp` file.
 
@@ -79,9 +79,9 @@ TTS_CASE( "Check that counter-expectation can be met" )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## Definition
-Performs equality comparison between two constexpr expressions. 
-This comparison is performed at compile-time by using the proper `operator==` overload or by a 
-[custom comparison](extensions.htm#customizationpoints).
+Performs equality comparison between two constexpr expressions.
+This comparison is performed at compile-time by using the proper `operator==` overload or by a
+[custom comparison](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-equality-comparison).
 
 **Parameters:**
   + `LHS`, `RHS`:  Expressions to compare.
@@ -110,9 +110,9 @@ TTS_CASE( "Check correctness of constexpr equality tests" )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## Definition
-Performs inequality comparison between two constexpr expressions. 
-This comparison is performed at compile-time by using the proper `operator==` overload or by a 
-[custom comparison](extensions.htm#customizationpoints).
+Performs inequality comparison between two constexpr expressions.
+This comparison is performed at compile-time by using the proper `operator==` overload or by a
+[custom comparison](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-equality-comparison).
 
 **Parameters:**
   + `LHS`, `RHS`:  Expressions to compare.
@@ -141,9 +141,9 @@ TTS_CASE( "Check correctness of constexpr equality tests" )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## Definition
-Performs less-than comparison between two constexpr expressions. 
-This comparison is performed at compile-time by usingthe proper `operator<` overload or by a 
-[custom comparison](extensions.htm#customizationpoints).
+Performs less-than comparison between two constexpr expressions.
+This comparison is performed at compile-time by usingthe proper `operator<` overload or by a
+[custom comparison](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-equality-comparison).
 
 **Parameters:**
   + `LHS`, `RHS`:  Expressions to compare.
@@ -169,9 +169,9 @@ TTS_CASE( "Check correctness of less-than comparison tests" )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## Definition
-Performs greater-than comparison between two constexpr expressions. 
-This comparison is performed at compile-time by usingthe proper `operator<` overload or by a 
-[custom comparison](extensions.htm#customizationpoints).
+Performs greater-than comparison between two constexpr expressions.
+This comparison is performed at compile-time by usingthe proper `operator<` overload or by a
+[custom comparison](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-equality-comparison).
 
 **Parameters:**
   + `LHS`, `RHS`:  Expressions to compare.
@@ -197,9 +197,9 @@ TTS_CASE( "Check correctness of greater-than comparison tests" )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## Definition
-Performs less-than-or-equal comparison between two constexpr expressions. 
-This comparison is performed at compile-time by usingthe proper `operator<` and `operator==` overloads or by a 
-[custom comparison](extensions.htm#customizationpoints).
+Performs less-than-or-equal comparison between two constexpr expressions.
+This comparison is performed at compile-time by usingthe proper `operator<` and `operator==` overloads or by a
+[custom comparison](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-equality-comparison).
 
 **Parameters:**
   + `LHS`, `RHS`:  Expressions to compare.
@@ -226,9 +226,9 @@ TTS_CASE( "Check correctness of less-equal comparison tests" )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 ## Definition
-Performs greater-than-or-equal comparison between two constexpr expressions. 
-This comparison is performed at compile-time by usingthe proper `operator<` and `operator==` overloads or by a 
-[custom comparison](extensions.htm#customizationpoints).
+Performs greater-than-or-equal comparison between two constexpr expressions.
+This comparison is performed at compile-time by usingthe proper `operator<` and `operator==` overloads or by a
+[custom comparison](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-equality-comparison).
 
 **Parameters:**
   + `LHS`, `RHS`:  Expressions to compare.
