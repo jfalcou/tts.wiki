@@ -55,8 +55,8 @@ Those macros provide a way to force a test as a failure or success.
 
 Macro                                                 | Description
 ----------------------------------------------------- | --------------------------------------------
-[**`TTS_EXPECT`**](reference.html#tts_expect)         | Checks if an expression evaluates to `true`
-[**`TTS_EXPECT_NOT`**](reference.html#tts_expect_not) | Checks if an expression evaluates to `false`
+[**`TTS_EXPECT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect)         | Checks if an expression evaluates to `true`
+[**`TTS_EXPECT_NOT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect_not) | Checks if an expression evaluates to `false`
 
 Let's amend our initial test by adding a single call to [**`TTS_EXPECT`**](reference.html#tts_expect):
 
