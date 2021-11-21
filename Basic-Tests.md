@@ -126,39 +126,3 @@ TTS_CASE( "Check that forced pass passes" )
   TTS_INVALUD("Forced invalidation of a test");
 };
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-# TTS_LESS
-
-## Synopsis:
-**Required header:** `#include <tts/tts.hpp>`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
-#define TTS_LESS(LHS,RHS,...)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-## Definition
-Performs less-than comparison between two values. This comparison is performed by using
-the proper `operator<` overload or by a [custom comparison](extensions.htm#customizationpoints).
-
-**Parameters:**
-  + `LHS`, `RHS`:  Expressions to compare.
-  + `...`: Optional tag. If equals to `REQUIRED`, this test will stop the program if it fails.
-
-**Example:**
-
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
-#define TTS_MAIN
-#include <tts/tts.hpp>
-#include <vector>
-
-TTS_CASE( "Check correctness of less-than comparison tests" )
-{
-  TTS_LESS(42., 69);
-
-  std::vector<float> a{1,2,3}, b{12,3};
-  TTS_LESS(a,b);
-
-  // This test will cause the program to stop with a failure
-  TTS_LESS(69, 42, REQUIRED);
-};
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
