@@ -8,7 +8,7 @@ Let's dive into the detail and how **TTS** manage and report tests.
 
 Test cases are functions performing repeatable, minimal operations able to unambiguously capture a function or class behavior and assess its correctness. In **TTS**, a test case can be defined either as:
 
-  * a single function defined by the [`TTS_CASE`](reference.html#scenariodefinition/tts_case) macro.
+  * a single function defined by the [`TTS_CASE`](https://github.com/jfalcou/tts/wiki/Scenario-Definition#tts_case) macro.
     In this case, the test function will be run and proceed to every test it contains.
 
   * a family of functions generated from a template function and a sequence of types
