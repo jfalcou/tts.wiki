@@ -34,8 +34,49 @@ After compiling and launching the test, you should end up with the following out
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ bash
 $ ./my_test
-[I] - Make a simple test suite
---------------------------------------------------------------------------------
+[!] - Make a simple test suite : EMPTY TEST CASE
+----------------------------------------------------------------
 Results: 1 test - 0/1 success - 0/0 failure - 1/0 invalid
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+The unit test reports the total number of tests performed, the number of passing tests, the number of failing tests and the number of invalid tests. 
+
+In this case, unsurprisingly, our empty test is reported as invalid as we consider an empty test case as erroneous in itself. 
+**TTS** enforces a **"Empty Suite Is An Error"** rule that applies at the test case level. Any test case with no actual testing will be considered as a failure and reported as an invalid test. 
+
+Every test functions then require at least one call to any Testing Macros.
+
+# Testing Macros
+
+**TTS** provides a set of macros to perform usual tests operations and to report their successes or failures to the test suite manager directly from within a test case.
+
+## Information Tests
+Those macros provide a way to force a test as a failure or success.
+
+Macro                                                 | Description
+----------------------------------------------------- | --------------------------------------------
+[**`TTS_EXPECT`**](reference.html#tts_expect)         | Checks if an expression evaluates to `true`
+[**`TTS_EXPECT_NOT`**](reference.html#tts_expect_not) | Checks if an expression evaluates to `false`
+
+Let's amend our initial test by adding a single call to [**`TTS_EXPECT`**](reference.html#tts_expect):
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_MAIN
+#include <tts/tts.hpp>
+
+TTS_CASE( "Make a simple test suite" )
+{
+  TTS_EXPECT( true );
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+and run it again:
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ bash
+$ ./my_test
+[V] - Make a simple test suite
+----------------------------------------------------------------
+Results: 1 test - 1/1 success - 0/0 failure - 0/0 invalid
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+One may notice that no other information is displayed. This is the default behavior. 
