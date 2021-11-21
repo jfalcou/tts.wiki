@@ -10,7 +10,7 @@ preprocessor symbol to a name of their own entry-point function as shown below.
 TTS_CASE( "Tautological test" )
 {
   TTS_EXPECT_NOT(false == true);
-}
+};
 
 int main(int argc, char const** argv)
 {

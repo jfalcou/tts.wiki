@@ -13,7 +13,7 @@ namespace sample
   struct ratio { int n,d; };
 
   std::string to_string(ratio const& b) { return std::to_string(n) + "/" + std::to_string(d); }
-}
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 If needed, one can delegates a part of this string construction to the **TTS** internal string
@@ -25,7 +25,7 @@ namespace sample
 
   template<typename T>
   std::string to_string(box<T> const& b) { return "box<" + tts::as_string(b.value) + ">"; }
-}
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Custom Equality Comparison
@@ -42,7 +42,7 @@ namespace sample
   {
     return l.value == r.value;
   }
-}
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Custom Ordering
@@ -59,7 +59,7 @@ namespace sample
   {
     return l.value < r.value;
   }
-}
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Custom ULP Comparison
@@ -82,7 +82,7 @@ namespace tts
 
     return tts::ulp_distance(ra,rb);
   }
-}
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Custom Relative Comparison
@@ -102,7 +102,7 @@ namespace tts
   {
     return tts::relative_distance( a.n*b.d , b.n*a.d );
   }
-}
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # Custom Absolute Comparison
@@ -122,5 +122,67 @@ namespace tts
   {
     return std::abs( a.n*b.d - b.n*a.d );
   }
-}
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# Custom Data Generator
+
+Range checks require a data generator to fill their tests. Outside the provided PRNG generators, one
+can build their own generator.
+
+A range generator is a Callable object providing the following interface.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+auto operator()(auto index, auto count);
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Parameters**:
+  + `index` : an integral value representing the index of the generated value.
+  + `count` : an integral value representing the total number of values to be generated.
+
+**Returns:** A value of any type.
+
+By this definition, any lambda function with the proper interface is a suitable data generator.
+This makes defining local generator trivial as it doesn't requires an actual callable object
+to be defined.
+
+A data generator can optionally provide a `init` member function that will allow the generator to
+prepare some internal states and, potentially use the command line arguments to do so. This
+member function has the following interface.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+void init( tts::options const& args );
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Parameters**:
+  + `args` : an instance of [**`tts::options`**](#options) containing current command line arguments.
+
+**Examples:**
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+struct cli_generator
+{
+  void init( options const& args )
+  {
+    value_ = args.value_or(1., "--gen-value");
+  }
+
+  template<typename Idx, typename Count> double operator()(Idx i, Count c)
+  {
+    return (value_ * i)/c;
+  }
+
+  private:
+  double value_;
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This generator will generate `double` between `0` and `value`, each generation returning the `i`th
+portion of the full value. It can then be used this way:
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+TTS_CASE( "Test stateless range check" )
+{
+  TTS_ULP_RANGE_CHECK ( cli_generator{}, double, double, f, g , 1. );
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -22,11 +22,11 @@ options require a value and have no short form.
 
  Options     | Description
 ------------ | -----------------------------------------------------------------------
-`--block=N`  | Set size of range checks samples to `N` `./my_test --block=4096`
-`--loop=N`   | Repeat each range checks `N` times `./my_test --loop=100`
-`--ulpmax=N` | Set global failure ulp threshold for range tests to `N``./my_test --ulpmax=4`
-`--valmin=N` | Set minimal value for range tests to `N``./my_test --valmin=-100`
-`--valmax=N` | Set maximal value for range tests to `N``./my_test --valmax=1000`
+`--block=N`  | Set size of range checks samples to `N`. `./my_test --block=4096`
+`--loop=N`   | Repeat each range checks `N` times. `./my_test --loop=100`
+`--ulpmax=N` | Set global failure ulp threshold for range tests to `N`. `./my_test --ulpmax=4`
+`--valmin=N` | Set minimal value for range tests to `N`. `./my_test --valmin=-100`
+`--valmax=N` | Set maximal value for range tests to `N`. `./my_test --valmax=1000`
 
 # Exploiting Command Line Arguments
 Values of command-line options can be used directly in a test via the `tts::arguments` global object.
@@ -49,7 +49,7 @@ TTS_CASE( "CLI test - flag" )
   // Will fail if the test is not called via
   //  ./mytest.exe --at_last
   TTS_EXPECT( tts::arguments["--at_last"] );
-}
+};
 
 TTS_CASE( "CLI test - setting" )
 {
@@ -58,5 +58,5 @@ TTS_CASE( "CLI test - setting" )
 
   // Will fail if the test is not called via ./mytest.exe --www=9 or ./mytest.exe -zzz=9
   TTS_EQUAL( tts::arguments.value({"--www""-zzz", 0), 9);
-}
+};
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
