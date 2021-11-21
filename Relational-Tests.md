@@ -1,6 +1,7 @@
 The following component provides macros to perform ordering tests between values. Ordering and equality comparisons are, by default, handled by the `operator==` or `operator<` overloads. If one needs to perform a custom comparison, see the [custom comparisons](extensions.htm#customizationpoints) section.
 
 To use those macros, include the `tts/tts.hpp` file.
+
 # TTS_EQUAL
 
 ## Synopsis:
@@ -71,3 +72,7 @@ TTS_CASE( "Check correctness of inequality tests" )
 };
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+# TTS_LESS
+# TTS_GREATER
+# TTS_LESS_EQUAL
+# TTS_GREATER_EQUAL
