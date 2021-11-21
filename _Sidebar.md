@@ -8,7 +8,7 @@
   * [**Basic Tests**](https://github.com/jfalcou/tts/wiki/Basic-Tests)
   * [**Relational Tests**](https://github.com/jfalcou/tts/wiki/Relational-Tests)
   * [**Constexpr Tests**](https://github.com/jfalcou/tts/wiki/Constexpr-Tests)
-  * [**Precision Tests**]
+  * [**Precision Tests**](https://github.com/jfalcou/tts/wiki/Precision-Tests)
   * [**Runtime Error Tests**]
   * [**Type Tests**]
   * [**Dataset Tests**]
