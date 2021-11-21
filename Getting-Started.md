@@ -58,7 +58,7 @@ Macro                                                 | Description
 [**`TTS_EXPECT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect)         | Checks if an expression evaluates to `true`
 [**`TTS_EXPECT_NOT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect_not) | Checks if an expression evaluates to `false`
 
-Let's amend our initial test by adding a single call to [**`TTS_EXPECT`**](reference.html#tts_expect):
+Let's amend our initial test by adding a single call to [**`TTS_EXPECT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect):
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
 #define TTS_MAIN
