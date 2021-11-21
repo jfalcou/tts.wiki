@@ -16,7 +16,7 @@
 ***
 **Extensions**
   * [**Command Line Interface**](https://github.com/jfalcou/tts/wiki/Command-Line-Interface)
-  * [**Test Drive**](https://github.com/jfalcou/tts/wiki/Test-Driver)
+  * [**Test Driver**](https://github.com/jfalcou/tts/wiki/Test-Driver)
   * [**Customization Points**](https://github.com/jfalcou/tts/wiki/Customization-Points)
 
 ***

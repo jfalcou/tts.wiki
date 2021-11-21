@@ -5,28 +5,28 @@ options modify how the tests are run and the results displayed.
 
  Options        | Shortcut | Description
 --------------- | -------- | ---------------------------------------------------------------
-`--help`        | `-h`     | Display the list of supported options <br>`./my_test --help`
-`--hex`         | `-x`     | Display floating point values as hexadecimal. <br>`./my_test --hex`
-`--scientific`  | `-s`     | Display floating point values as hexadecimal. <br>`./my_test --scientific`
+`--help`        | `-h`     | Display the list of supported options `./my_test --help`
+`--hex`         | `-x`     | Display floating point values as hexadecimal. `./my_test --hex`
+`--scientific`  | `-s`     | Display floating point values as hexadecimal. `./my_test --scientific`
 
 Another set of options is provided to control the specifics of the tests parameters. Those
 options require a value and have no short form.
 
  Options         | Description
 ---------------- | -----------------------------------------------------------------------
-`--precision=N`  | Set the precision for displaying floating point values<br>`./my_test --precision=12`
-`--seed=N`       | Set the PRNG seeds (default is time-based)<br>`./my_test --valmin=-100`
+`--precision=N`  | Set the precision for displaying floating point values `./my_test --precision=12`
+`--seed=N`       | Set the PRNG seeds (default is time-based) `./my_test --valmin=-100`
 
 Another set of options is provided to control the specifics of the range check tests. Those
 options require a value and have no short form.
 
  Options     | Description
 ------------ | -----------------------------------------------------------------------
-`--block=N`  | Set size of range checks samples to `N`<br>`./my_test --block=4096`
-`--loop=N`   | Repeat each range checks `N` times <br>`./my_test --loop=100`
-`--ulpmax=N` | Set global failure ulp threshold for range tests to `N`<br>`./my_test --ulpmax=4`
-`--valmin=N` | Set minimal value for range tests to `N`<br>`./my_test --valmin=-100`
-`--valmax=N` | Set maximal value for range tests to `N`<br>`./my_test --valmax=1000`
+`--block=N`  | Set size of range checks samples to `N` `./my_test --block=4096`
+`--loop=N`   | Repeat each range checks `N` times `./my_test --loop=100`
+`--ulpmax=N` | Set global failure ulp threshold for range tests to `N``./my_test --ulpmax=4`
+`--valmin=N` | Set minimal value for range tests to `N``./my_test --valmin=-100`
+`--valmax=N` | Set maximal value for range tests to `N``./my_test --valmax=1000`
 
 # Exploiting Command Line Arguments
 Values of command-line options can be used directly in a test via the `tts::arguments` global object.
