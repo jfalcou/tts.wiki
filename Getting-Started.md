@@ -12,7 +12,7 @@ Test cases are functions performing repeatable, minimal operations able to unamb
     In this case, the test function will be run and proceed to every test it contains.
 
   * a family of functions generated from a template function and a sequence of types
-    via the [`TTS_CASE_TPL`](reference.html#scenariodefinition/tts_case_tpl) macro. Inside the test case itself, the template
+    via the [`TTS_CASE_TPL`](https://github.com/jfalcou/tts/wiki/Scenario-Definition#tts_case_tpl) macro. Inside the test case itself, the template
     type is accessible through the template parameter `T`.
 
 In both cases, the test case is defined with a unique string description. Additionally, good
