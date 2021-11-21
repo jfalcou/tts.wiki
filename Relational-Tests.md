@@ -1,0 +1,73 @@
+The following component provides macros to perform ordering tests between values. Ordering and equality comparisons are, by default, handled by the `operator==` or `operator<` overloads. If one needs to perform a custom comparison, see the [custom comparisons](extensions.htm#customizationpoints) section.
+
+To use those macros, include the `tts/tts.hpp` file.
+# TTS_EQUAL
+
+## Synopsis:
+**Required header:** `#include <tts/tts.hpp>`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_EQUAL(LHS,RHS,...)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+## Definition
+Performs equality comparison between two values. This comparison is performed by using 
+the proper `operator==` overload or by a [custom comparison](extensions.htm#customizationpoints).
+
+**Parameters:**
+  + `LHS`, `RHS`:  Expressions to compare.
+  + `...`: Optional tag. If equals to `REQUIRED`, this test will stop the program if it fails.
+
+**Example:**
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_MAIN
+#include <tts/tts.hpp>
+#include <vector>
+
+TTS_CASE( "Check correctness of equality tests" )
+{
+  TTS_EQUAL(45,45.f);
+
+  std::vector<float> a{1,2,3}, b{1,2,3};
+  TTS_EQUAL(a,b);
+
+  // This test will cause the program to stop with a failure
+  TTS_EQUAL(12, 21, REQUIRED);
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+# TTS_NOT_EQUAL
+
+## Synopsis:
+**Required header:** `#include <tts/tts.hpp>`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_NOT_EQUAL(LHS,RHS,...)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+## Definition
+Performs inequality comparison between two values. This comparison is performed by using 
+the proper `operator==` overload or by a [custom comparison](extensions.htm#customizationpoints).
+
+**Parameters:**
+  + `LHS`, `RHS`:  Expressions to compare.
+  + `...`: Optional tag. If equals to `REQUIRED`, this test will stop the program if it fails.
+
+**Example:**
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_MAIN
+#include <tts/tts.hpp>
+#include <vector>
+
+TTS_CASE( "Check correctness of inequality tests" )
+{
+  TTS_NOT_EQUAL(42,69.f);
+
+  std::vector<float> a{1,2,3}, b{7,9};
+  TTS_NOT_EQUAL(a,b);
+
+  // This test will cause the program to stop with a failure
+  TTS_NOT_EQUAL('A', 65, REQUIRED);
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
