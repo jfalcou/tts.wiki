@@ -1,6 +1,6 @@
 Unit Tests are usually gathered into **scenarios** in which a specific behavior of a software component is tested. Such scenarios are usually isolated into different executables. Each scenario is decomposed into **test suites**, i.e a group of related tests verifying that the current scenario is correctly serviced by the software component. Test suites are themselves composed of at least one test case.
 
-With **TTS**, this decomposition (scenario/suite/test) is supported by various macro. 
+With **TTS**, this decomposition (scenario/suite/test) is supported by various macro.
 
 Let's dive into the detail and how **TTS** manage and report tests.
 
@@ -39,10 +39,10 @@ $ ./my_test
 Results: 1 test - 0/1 success - 0/0 failure - 1/0 invalid
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The unit test reports the total number of tests performed, the number of passing tests, the number of failing tests and the number of invalid tests. 
+The unit test reports the total number of tests performed, the number of passing tests, the number of failing tests and the number of invalid tests.
 
-In this case, unsurprisingly, our empty test is reported as invalid as we consider an empty test case as erroneous in itself. 
-**TTS** enforces a **"Empty Suite Is An Error"** rule that applies at the test case level. Any test case with no actual testing will be considered as a failure and reported as an invalid test. 
+In this case, unsurprisingly, our empty test is reported as invalid as we consider an empty test case as erroneous in itself.
+**TTS** enforces a **"Empty Suite Is An Error"** rule that applies at the test case level. Any test case with no actual testing will be considered as a failure and reported as an invalid test.
 
 Every test functions then require at least one call to any Testing Macros.
 
@@ -79,4 +79,6 @@ $ ./my_test
 Results: 1 test - 1/1 success - 0/0 failure - 0/0 invalid
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-One may notice that no other information is displayed. This is the default behavior. 
+One may notice that no other information is displayed. This is the default behavior.
+
+You can know use the various **TTS** macro to design your own unit tests.
