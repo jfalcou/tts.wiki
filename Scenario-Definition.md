@@ -40,7 +40,7 @@ TTS_CASE( "Check basic arithmetic" )
 ## Definition
 Introduces a template test case.
 
-The following code block will contain tests parametrized by a template type of your choice passed as lambda function parameters of the tempalte type `tts::type` and instantiated for each type in the types list. 
+The following code block will contain tests parametrized by a template type of your choice passed as lambda function parameters of the tempalte type `tts::type` and instantiated for each type in the types list.
 
 Such types list can be provided as:
   + a variadic list of types separated by commas
@@ -58,6 +58,7 @@ As for [TTS_CASE](#tts_case), test cases performing no actual tests will be repo
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
 #define TTS_MAIN
 #include <tts/tts.hpp>
+#include <array>
 
 TTS_CASE_TPL( "Check types using variadic list", char, short, int, double, void* )
 <typename T>( tts::type<T> )
@@ -74,19 +75,19 @@ TTS_CASE_TPL( "Check types using a types list", tts::types<float,double> )
 // A Types Generator is any type exposing a types_list internal type
 // In this example we use such a type to generate the list of types:
 //
-// tts::types<std::integral_constant<int,1>,...std::integral_constant<int,N>>;
+// tts::types<std::array<std::byte,1>,...,std::array<std::byte,N>>>;
 
 template<int N, typename Indexes = std::make_index_sequence<N>>  struct sizes;
 
 template<int N, std::size_t... I> struct sizes<N, std::index_sequence<I...>>
 {
-  using types_list = tts::types<std::integral_constant<int,I+1>...>;
+  using types_list = tts::types<std::array<std::byte,I+1>...>;
 };
 
 TTS_CASE_TPL( "Check types using a types list generator", sizes<5> )
 <typename T>( tts::type<T> )
 {
-  std::array<std::byte,T::value> x;
+  T x;
   TTS_EQUAL(sizeof(x), x.size());
 };
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
