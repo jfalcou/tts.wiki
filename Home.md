@@ -1,9 +1,9 @@
-<img src="https://github.com/jfalcou/tts/raw/develop/docs/logo.png" alt="" data-canonical-src="https://github.com/jfalcou/tts/raw/develop/docs/logo.png" align="left"  width="15%" height="15%" />
+<img src="https://github.com/jfalcou/tts/wiki/logo.png" alt="" data-canonical-src="https://github.com/jfalcou/tts/wiki/logo.png" align="left"  width="15%" height="15%" />
 
 # TTS
 
-[![Licence](https://img.shields.io/github/license/jfalcou/ofw?style=plastic)](https://img.shields.io/github/license/jfalcou/ofw?style=plastic) 
-[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.com/channels/692734675726237696/692735300522344468) 
+[![Licence](https://img.shields.io/github/license/jfalcou/ofw?style=plastic)](https://img.shields.io/github/license/jfalcou/ofw?style=plastic)
+[![Discord](https://img.shields.io/discord/692734675726237696?style=plastic)](https://discord.com/channels/692734675726237696/692735300522344468)
 
 ## Overview
 
