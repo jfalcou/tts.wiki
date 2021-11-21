@@ -144,4 +144,42 @@ TTS_CASE( "Check correctness of less-than comparison tests" )
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 # TTS_LESS_EQUAL
+
 # TTS_GREATER_EQUAL
+
+## Synopsis:
+**Required header:** `#include <tts/tts.hpp>`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_GREATER_EQUAL(LHS,RHS,...)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+## Definition
+Performs greater-than-or-equal comparison between two values. This comparison is performed by using
+the proper `operator<` and `operator==` overloads or by a [custom comparison](extensions.htm#customizationpoints).
+
+**Parameters:**
+  + `LHS`, `RHS`:  Expressions to compare.
+  + `...`: Optional tag. If equals to `REQUIRED`, this test will stop the program if it fails.
+
+**Example:**
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
+#define TTS_MAIN
+#include <tts/tts.hpp>
+#include <vector>
+
+TTS_CASE( "Check correctness of less-than comparison tests" )
+{
+  TTS_GREATER_EQUAL(69LL, 42.f);
+  TTS_GREATER_EQUAL(69., 69);
+
+  std::vector<float> a{12,3}, b{7,9,11};
+  TTS_GREATER_EQUAL(a,b);
+  TTS_GREATER_EQUAL(a,a);
+
+  // This test will cause the program to stop with a failure
+  TTS_GREATER_EQUAL(1., 10., REQUIRED);
+};
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
