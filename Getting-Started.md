@@ -48,17 +48,8 @@ Every test functions then require at least one call to any Testing Macros.
 
 # Testing Macros
 
-**TTS** provides a set of macros to perform usual tests operations and to report their successes or failures to the test suite manager directly from within a test case.
-
-## Information Tests
-Those macros provide a way to force a test as a failure or success.
-
-Macro                                                 | Description
------------------------------------------------------ | --------------------------------------------
-[**`TTS_EXPECT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect)         | Checks if an expression evaluates to `true`
-[**`TTS_EXPECT_NOT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect_not) | Checks if an expression evaluates to `false`
-
-Let's amend our initial test by adding a single call to [**`TTS_EXPECT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect):
+**TTS** provides a set of macros to perform usual tests operations and to report their successes or failures to the test suite manager directly from within a test case. Let's amend our initial test by adding a single call to
+[**`TTS_EXPECT`**](https://github.com/jfalcou/tts/wiki/Basic-Tests#tts_expect):
 
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ c++
 #define TTS_MAIN
