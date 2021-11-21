@@ -5,8 +5,7 @@
 **Reference**
 
   * [**Scenario Definition**](https://github.com/jfalcou/tts/wiki/Scenario-Definition)
-  * [**Status Tests**]
-  * [**Basic Tests**]
+  * [**Basic Tests**](https://github.com/jfalcou/tts/wiki/Basic-Tests)
   * [**Relational Tests**]
   * [**Constexpr Tests**]
   * [**Precision Tests**]
