@@ -17,7 +17,7 @@ they lie in a given [ULP distance](https://github.com/jfalcou/tts/wiki/Rationale
 This comparison is performed by using the proper `tts::ulp_distance` [overload](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-ulp-comparison).).
 
 **Parameters:**
-  + `Producer`: [Data set generator](extensions.html#customdatagenerator) to use.
+  + `Producer`: [Data set generator](https://github.com/jfalcou/tts/wiki/Customization-Points#custom-data-generator) to use.
   + `RefType` : Type to use as reference function input.
   + `NewType` : Type to use as challenger function input.
   + `RefFunc` : Reference function to compare to.
